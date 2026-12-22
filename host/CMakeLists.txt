@@ -13,8 +13,8 @@ add_executable(audio_loopback src/main.cpp
         src/Application.hpp
         src/AudioCapture.cpp
         src/AudioCapture.hpp
-        src/network/SocketClient.cpp
-        src/network/SocketClient.hpp
+        src/network/UdpSocketClient.cpp
+        src/network/UdpSocketClient.hpp
         src/Band.cpp
         src/Band.hpp
         src/IMediaMonitor.hpp
@@ -34,7 +34,15 @@ add_executable(audio_loopback src/main.cpp
         src/json.hpp
         src/ConfigService.cpp
         src/ConfigService.hpp
-        src/Context.hpp)
+        src/Context.hpp
+        src/led/LedManager.cpp
+        src/led/LedManager.hpp
+        src/led/ILedController.hpp
+        src/led/UdpLedController.cpp
+        src/led/UdpLedController.hpp
+        src/led/VirtualLedController.hpp
+        src/led/VirtualLedController.cpp
+        src/model/Model.hpp)
 
 target_include_directories(audio_loopback PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../shared)
 

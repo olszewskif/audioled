@@ -11,7 +11,7 @@
 #include "Context.hpp"
 #include "network/HttpClient.hpp"
 #include "IMediaMonitor.hpp"
-#include "network/SocketClient.hpp"
+#include "network/UdpSocketClient.hpp"
 #include "network/HttpServer.hpp"
 
 namespace audioled {

@@ -4,11 +4,11 @@
 #include <string_view>
 #include <netinet/in.h>
 
-namespace audioled {
-    class SocketClient {
+namespace audioled::net {
+    class UdpSocketClient {
     public:
-        SocketClient(std::string_view serverIp, std::uint32_t serverPort);
-        ~SocketClient();
+        UdpSocketClient(std::string_view serverIp, std::uint32_t serverPort);
+        ~UdpSocketClient();
         void Send(std::span<const std::byte> bytes) const;
     private:
         std::int32_t fd{-1};

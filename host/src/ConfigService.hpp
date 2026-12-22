@@ -1,5 +1,5 @@
 #pragma once
-#include "network/SocketClient.hpp"
+#include "network/UdpSocketClient.hpp"
 
 namespace audioled {
 

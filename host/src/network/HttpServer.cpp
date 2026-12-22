@@ -1,6 +1,6 @@
 #include "HttpServer.hpp"
 
-namespace audioled {
+namespace audioled::net {
     void HttpServer::Start(std::string_view host, std::uint16_t port, std::string_view staticFilesPath) {
         thread = std::thread([this, host, port, staticFilesPath] {
             Listen(host, port, staticFilesPath);
@@ -46,7 +46,7 @@ namespace audioled {
 
     void HttpServer::Listen(std::string_view host, std::uint16_t port, std::string_view staticFilesPath) {
         server.set_mount_point("/", staticFilesPath.data());
-        server.listen(host.data(), port);
         std::cout << "Listening on " << host << ":" << port << "\n";
+        server.listen(host.data(), port);
     }
 }

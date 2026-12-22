@@ -1,7 +1,7 @@
 #pragma once
 #include "../httplib.h"
 
-namespace audioled {
+namespace audioled::net {
 
     struct HttpRequest {
         std::string body{};

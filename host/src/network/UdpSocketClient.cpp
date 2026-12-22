@@ -4,8 +4,8 @@
 #include <unistd.h>
 #include <arpa/inet.h>
 
-namespace audioled {
-    SocketClient::SocketClient(std::string_view serverIp, std::uint32_t serverPort) {
+namespace audioled::net {
+    UdpSocketClient::UdpSocketClient(std::string_view serverIp, std::uint32_t serverPort) {
         if ((fd = socket(AF_INET, SOCK_DGRAM, 0)) < 0) {
             std::cerr << "Failed to create a socket!";
             return;
@@ -21,11 +21,11 @@ namespace audioled {
         }
     }
 
-    SocketClient::~SocketClient() {
+    UdpSocketClient::~UdpSocketClient() {
         close(fd);
     }
 
-    void SocketClient::Send(std::span<const std::byte> bytes) const {
+    void UdpSocketClient::Send(std::span<const std::byte> bytes) const {
         send(fd, bytes.data(), bytes.size(), 0);
     }
 }
