@@ -1,14 +1,15 @@
 #pragma once
 #include "HttpServer.hpp"
-#include "../Context.hpp"
+#include "../led/LedManager.hpp"
 
 namespace audioled {
     class ApiController {
     public:
-        explicit ApiController(ApiContext& context);
+        explicit ApiController(net::HttpServer& server, led::LedManager& ledManager);
     private:
-        ApiContext& context;
+        net::HttpServer& server;
+        led::LedManager& manager;
 
-        HttpResponse UpdateConfig(const HttpRequest& request);
+        net::HttpResponse UpdateConfig(const net::HttpRequest& request);
     };
 }

@@ -2,7 +2,7 @@
 #include <cstdint>
 #include <span>
 
-namespace audioled {
+namespace audioled::audio {
 
     struct FrequencyRange {
         float from{};

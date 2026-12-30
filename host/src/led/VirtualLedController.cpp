@@ -7,13 +7,13 @@ namespace audioled::led {
         : server(server) {
         server.RegisterMethod(net::HttpMethod::Get, "/api/live/audio", [this](const net::HttpRequest& req) {
             nlohmann::json json = {
-                {"audio", {{
+                {"audio", {
                     {"loudness", audio.loudness},
-                    {"bands", audio.bands}}}
+                    {"bands", audio.bands}}
                 }
             };
             return net::HttpResponse{
-                .body = json
+                .body = json.dump()
             };
         });
     }

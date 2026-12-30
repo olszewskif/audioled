@@ -3,7 +3,7 @@
 #include <iostream>
 #include <sdbus-c++/sdbus-c++.h>
 
-namespace audioled {
+namespace audioled::media {
     DesktopSpotifyMonitor::DesktopSpotifyMonitor() {
         sdbus::ServiceName service{"org.mpris.MediaPlayer2.spotify"};
         sdbus::ObjectPath objectPath{"/org/mpris/MediaPlayer2"};
@@ -11,8 +11,8 @@ namespace audioled {
         proxy = sdbus::createProxy(std::move(conn), std::move(service), std::move(objectPath));
     }
 
-    void DesktopSpotifyMonitor::Start(const std::function<void(std::string_view)>& cb) {
-        callback = cb;
+    void DesktopSpotifyMonitor::Start(MonitorCallback cb) {
+        callback = std::move(cb);
         sdbus::InterfaceName interfaceName{"org.freedesktop.DBus.Properties"};
 
         proxy->uponSignal("PropertiesChanged").onInterface(interfaceName)

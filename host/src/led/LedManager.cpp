@@ -7,7 +7,9 @@ namespace audioled::led {
 
     void LedManager::Send(const Data &data) {
         for (auto& e : controllers) {
-            e->Send(data);
+            if (e) {
+                e->Send(data);
+            }
         }
     }
 }

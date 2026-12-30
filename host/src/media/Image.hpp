@@ -2,7 +2,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace audioled {
+namespace audioled::media {
     class Image {
     public:
         ~Image();

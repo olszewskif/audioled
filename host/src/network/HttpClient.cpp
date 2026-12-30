@@ -3,7 +3,7 @@
 #include <iostream>
 #include <span>
 
-namespace audioled {
+namespace audioled::net {
 
     HttpClient::HttpClient() {
         CURLcode res = curl_global_init(CURL_GLOBAL_DEFAULT);

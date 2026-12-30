@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace audioled {
+namespace audioled::audio {
     Band::Band(FrequencyRange range)
         : range(range), minFloor(0.05f) {
     }

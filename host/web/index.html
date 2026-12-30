@@ -1,8 +1,23 @@
 <!DOCTYPE html>
 <html>
-<head><title>My Page</title></head>
+<head>
+    <title>My Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        canvas {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
 <body>
-    <h1>Hello from cpp-httplib!</h1>
-    <p>This is a static file.</p>
+    <h1>Hello there!</h1>
+    <canvas></canvas>
+    <script src="network.js" type="module"></script>
+    <script src="led.js" type="module"></script>
 </body>
 </html>

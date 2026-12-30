@@ -1,4 +1,4 @@
-#include "ColorExtractor.hpp"
+#include "MedianCutExtractor.hpp"
 
 #include <algorithm>
 #include <array>
@@ -7,8 +7,8 @@
 
 #include "Image.hpp"
 
-namespace audioled {
-    std::vector<color::RGB> ColorExtractor::ExtractColors(const Image& image, std::uint8_t colorCount) {
+namespace audioled::media {
+    std::vector<color::RGB> MedianCutExtractor::ExtractColors(const Image& image, std::uint8_t colorCount) {
         std::vector<color::RGB> pixels = ConvertToRGB(image);
         int depth = static_cast<int>(std::ceil(std::log2(colorCount)));
 
@@ -21,7 +21,7 @@ namespace audioled {
         return colors;
     }
 
-    std::vector<color::RGB> ColorExtractor::MedianCut(std::vector<color::RGB>& pixels, std::uint8_t depth) {
+    std::vector<color::RGB> MedianCutExtractor::MedianCut(std::vector<color::RGB>& pixels, std::uint8_t depth) {
         if (pixels.empty()) {
             return {};
         }
@@ -77,7 +77,7 @@ namespace audioled {
         return res;
     }
 
-    std::vector<color::RGB> ColorExtractor::ConvertToRGB(const Image& image) {
+    std::vector<color::RGB> MedianCutExtractor::ConvertToRGB(const Image& image) {
         std::uint32_t width = image.Width();
         std::uint32_t height = image.Height();
         const std::uint8_t* imageData = image.Data();

@@ -11,30 +11,27 @@ add_executable(audio_loopback src/main.cpp
         src/miniaudio.h
         src/Application.cpp
         src/Application.hpp
-        src/AudioCapture.cpp
-        src/AudioCapture.hpp
+        src/audio/MiniAudioCapture.cpp
+        src/audio/MiniAudioCapture.hpp
         src/network/UdpSocketClient.cpp
         src/network/UdpSocketClient.hpp
-        src/Band.cpp
-        src/Band.hpp
-        src/IMediaMonitor.hpp
-        src/DesktopSpotifyMonitor.cpp
-        src/DesktopSpotifyMonitor.hpp
+        src/audio/Band.cpp
+        src/audio/Band.hpp
+        src/media/IMediaMonitor.hpp
+        src/media/DesktopSpotifyMonitor.cpp
+        src/media/DesktopSpotifyMonitor.hpp
         src/network/HttpClient.cpp
         src/network/HttpClient.hpp
-        src/ColorExtractor.cpp
-        src/ColorExtractor.hpp
-        src/Image.cpp
-        src/Image.hpp
+        src/media/MedianCutExtractor.cpp
+        src/media/MedianCutExtractor.hpp
+        src/media/Image.cpp
+        src/media/Image.hpp
         src/httplib.h
         src/network/HttpServer.cpp
         src/network/HttpServer.hpp
         src/network/ApiController.cpp
         src/network/ApiController.hpp
         src/json.hpp
-        src/ConfigService.cpp
-        src/ConfigService.hpp
-        src/Context.hpp
         src/led/LedManager.cpp
         src/led/LedManager.hpp
         src/led/ILedController.hpp
@@ -42,7 +39,18 @@ add_executable(audio_loopback src/main.cpp
         src/led/UdpLedController.hpp
         src/led/VirtualLedController.hpp
         src/led/VirtualLedController.cpp
-        src/model/Model.hpp)
+        src/model/Model.hpp
+        src/audio/AudioManager.cpp
+        src/audio/AudioManager.hpp
+        src/audio/AudioManager.hpp
+        src/audio/AudioManager.hpp
+        src/audio/IAudioCapture.hpp
+        src/Algorithms.cpp
+        src/Algorithms.hpp
+        src/media/MediaManager.cpp
+        src/media/MediaManager.hpp
+        src/media/IColorExtractor.hpp
+)
 
 target_include_directories(audio_loopback PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../shared)
 

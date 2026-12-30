@@ -3,7 +3,7 @@
 #include <vector>
 #include <curl/curl.h>
 
-namespace audioled {
+namespace audioled::net {
     class HttpClient {
     public:
         HttpClient();
